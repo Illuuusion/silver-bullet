@@ -1,0 +1,29 @@
+/* Semantic roles can be overridden by a future dark or WebView theme. */
+:root {
+  color-scheme: light;
+  --canvas: #F7F6F1;
+  --surface: #FFFFFF;
+  --surface-muted: #F0F1EC;
+  --text-primary: #151816;
+  --text-secondary: #687069;
+  --border: #DDE1DB;
+  --brand-primary: #173D32;
+  --brand-hover: #0F3128;
+  --accent-mint: #7AD9B2;
+  --control: #6C7680;
+  --treatment: #756BA6;
+  --focus: var(--brand-primary);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-control: 10px;
+  --radius-small: 12px;
+  --radius-large: 16px;
+  --font-label: 500 12px/16px system-ui, sans-serif;
+  --font-small: 400 13px/18px system-ui, sans-serif;
+}

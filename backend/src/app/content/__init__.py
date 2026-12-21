@@ -1,0 +1,1 @@
+"""Canonical content module boundary."""

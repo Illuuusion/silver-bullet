@@ -1,0 +1,68 @@
+export const categoryIds = ["study", "work", "humor", "lifestyle", "creativity", "other"] as const;
+export type Category = typeof categoryIds[number];
+export type SavedTrend = {
+  id: string; platform: "instagram" | "tiktok"; original_url: string; canonical_url: string;
+  category: Category; topic: string; hashtags: string[]; description: string; technique: string;
+  version: number; created_at: string; updated_at: string;
+};
+export type LibraryPage = { items: SavedTrend[]; total: number; offset: number };
+export const libraryCopy = {
+  ru: {
+    title: "Тренды", eyebrow: "Ваша коллекция вдохновения", intro: "Замечайте идеи. Создавайте своё.",
+    subtitle: "Сохраняйте Reels и TikTok, отмечайте интересные приёмы и превращайте наблюдения в оригинальные сценарии.",
+    library: "Сохранённые тренды", add: "Сохранить тренд", edit: "Редактировать заметку", cancel: "Отмена",
+    url: "Ссылка на видео", urlHelp: "Полная ссылка: instagram.com/reel/… , instagram.com/reels/… или instagram.com/p/… или tiktok.com/@автор/video/… . Короткие ссылки сначала откройте на платформе и скопируйте полный адрес.",
+    urlError: "Нужна полная HTTPS-ссылка на публикацию Instagram (/reel/…, /reels/… или /p/…) или TikTok (/\u0040автор/video/…). Короткую ссылку откройте самостоятельно на платформе и скопируйте полный адрес.",
+    category: "Категория", topic: "Тема", topicPlaceholder: "Например, подготовка к экзаменам",
+    hashtags: "Хештеги", hashtagsPlaceholder: "#учёба #мотивация", description: "Почему видео понравилось",
+    descriptionPlaceholder: "Опишите своими словами, что вас заинтересовало", technique: "Творческий приём",
+    techniquePlaceholder: "Например, контраст ожидания и реальности", save: "Сохранить", saving: "Сохраняем…",
+    create: "Создать свой вариант", createHelp: "Сначала проверьте заметку. В Generation попадут тема, ваше описание и приём — их можно будет изменить перед генерацией.",
+    createUnavailable: "Для перехода в Generation нужна доступная запись в Workspace выбранного аккаунта.",
+    original: "Открыть оригинал", remove: "Удалить", removeTitle: "Удалить ссылку из Silver Bullet?",
+    removeHelp: "Публикация на платформе и ранее созданные заметки Generation сохранятся.",
+    search: "Поиск в библиотеке", searchPlaceholder: "Тема, хештег или заметка", platform: "Платформа", all: "Все",
+    sort: "По дате сохранения", newest: "Сначала новые", oldest: "Сначала старые", added: "Сохранено",
+    empty: "Здесь начинается ваша коллекция", emptyHelp: "Сохраните ссылку на Reel или TikTok и запишите, что хотите попробовать в своём видео.",
+    noResults: "Нет совпадений", noResultsHelp: "Попробуйте другой запрос или сбросьте фильтры.", reset: "Сбросить фильтры",
+    loading: "Загружаем библиотеку…", retry: "Повторить", error: "Не удалось загрузить библиотеку.",
+    saveError: "Не удалось сохранить. Проверьте полную ссылку и поля заметки и повторите.",
+    conflict: "Ссылка уже сохранена или заметка изменилась. Обновите библиотеку перед повтором.",
+    actionError: "Действие не завершено. Ваша заметка сохранена, попробуйте ещё раз.",
+    saved: "Тренд сохранён", edited: "Заметка обновлена", deleted: "Ссылка удалена из библиотеки",
+    readOnly: "Библиотека доступна для просмотра. Изменения сейчас отключены.",
+    previous: "Назад", next: "Далее", count: "Сохранено", untitled: "Идея для вашего видео",
+    personal: "Личная заметка", privacy: "Сохраняем ссылку и ваши заметки. Видео, обложки, транскрипты и показатели автоматически не загружаются. Поиск по хештегу выполняется отдельно по кнопке. Сохранение не подтверждает популярность видео.",
+    future: "Instagram и TikTok", futureHelp: "Оригиналы открываются на платформе. Автоматический поиск Instagram можно подключить позже через отдельный официальный доступ.",
+    categories: { study: "Учёба", work: "Работа", humor: "Юмор", lifestyle: "Образ жизни", creativity: "Творчество", other: "Другое" },
+  },
+  en: {
+    title: "Trends", eyebrow: "Your inspiration collection", intro: "Notice ideas. Make something yours.",
+    subtitle: "Save Reels and TikToks, capture creative techniques and turn your observations into original scripts.",
+    library: "Saved trends", add: "Save trend", edit: "Edit note", cancel: "Cancel",
+    url: "Video link", urlHelp: "Use a full instagram.com/reel/…, instagram.com/reels/…, instagram.com/p/… or tiktok.com/@creator/video/… link. For short links, open the platform first and copy the full address.",
+    urlError: "Use a full HTTPS Instagram publication (/reel/…, /reels/… or /p/…) or TikTok (/@creator/video/…) link. For a short link, open the platform yourself and copy the full address.",
+    category: "Category", topic: "Topic", topicPlaceholder: "For example, preparing for exams",
+    hashtags: "Hashtags", hashtagsPlaceholder: "#study #motivation", description: "Why I liked this video",
+    descriptionPlaceholder: "Describe what caught your attention in your own words", technique: "Creative technique",
+    techniquePlaceholder: "For example, expectation versus reality", save: "Save", saving: "Saving…",
+    create: "Create my version", createHelp: "Review your note first. Generation receives your topic, description and technique. You can edit them again before generating.",
+    createUnavailable: "Opening Generation requires write access to the selected account’s Workspace.",
+    original: "Open original", remove: "Delete", removeTitle: "Delete this link from Silver Bullet?",
+    removeHelp: "The platform publication and existing Generation notes will remain available.",
+    search: "Search library", searchPlaceholder: "Topic, hashtag or note", platform: "Platform", all: "All",
+    sort: "Date saved", newest: "Newest first", oldest: "Oldest first", added: "Saved",
+    empty: "Your collection starts here", emptyHelp: "Save a Reel or TikTok link and note what you would like to try in your own video.",
+    noResults: "No matches", noResultsHelp: "Try another search or reset the filters.", reset: "Reset filters",
+    loading: "Loading your library…", retry: "Try again", error: "Your library could not be loaded.",
+    saveError: "Could not save. Check the full publication link and note fields, then try again.",
+    conflict: "This link is already saved or the note has changed. Reload your library before trying again.",
+    actionError: "The action did not finish. Your note is saved; please try again.",
+    saved: "Trend saved", edited: "Note updated", deleted: "Link deleted from your library",
+    readOnly: "Your library is available to view. Changes are currently disabled.",
+    previous: "Previous", next: "Next", count: "Saved", untitled: "An idea for your next video",
+    personal: "Personal note", privacy: "We store the link and your notes. Videos, covers, transcripts and metrics are not loaded automatically. Hashtag search runs separately on request. Saving a video does not establish its popularity.",
+    future: "Instagram and TikTok", futureHelp: "Original posts open on the platform. Instagram discovery can be added later through separately approved official access.",
+    categories: { study: "Study", work: "Work", humor: "Humor", lifestyle: "Lifestyle", creativity: "Creativity", other: "Other" },
+  },
+} as const;
